@@ -1,443 +1,415 @@
 <!DOCTYPE html>
-<html lang="hu">
+<html lang="hu" data-theme="dark">
 <head>
-    <link rel="icon" type="image/png" href="profilkep.png">
-    <meta property="og:title" content="Szlezák Tamás - Személyes weboldal">
-    <meta property="meta" content="Gépgazda, Tech, Linux & Kertészet kedvelő">
-    <meta property="og:image" content="profilkep.png">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TAMSSZLE</title>
-    <style>
-:root {
-    --bg-color: #323846;
-    --card-bg: #3b4252;
-    --card-border: #4c566a;
-    --input-bg: #2e3440;
-    --text-main: #eceff4;
-    --text-muted: #b8c0d0;
-    --accent-green: #3498db;
-    --accent-green-hover: #a855f7;
-    --sidebar-width: 100px;
-}
+  <link rel="icon" type="image/png" href="profilkep.png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>~/tamsszle - Hasznos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-body: #121417;
+      --bg-card: #1e222a;
+      --bg-card-subtle: #252a34;
+      --border-color: #2f343f;
+      --text-main: #e6e9ef;
+      --text-muted: #9aa2b1;
+      --accent-blue: #5294e2;
+      --accent-cyan: #38bdf8;
+      --badge-bg: rgba(82, 148, 226, 0.14);
+      --badge-text: #7ab3f5;
+    }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        }
+    [data-theme="light"] {
+      --bg-body: #f4f6f9;
+      --bg-card: #ffffff;
+      --bg-card-subtle: #eef1f6;
+      --border-color: #dce1ea;
+      --text-main: #1e222a;
+      --text-muted: #5c6473;
+      --accent-blue: #2b74d1;
+      --accent-cyan: #0284c7;
+      --badge-bg: rgba(43, 116, 209, 0.1);
+      --badge-text: #2b74d1;
+    }
 
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            line-height: 1.6;
-            padding-bottom: 40px;
-            padding-top: 20px;
-            display: flex;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        /* BAL OLDALI SÁV (SIDEBAR) */
-        .sidebar {
-            width: var(--sidebar-width);
-            background-color: var(--card-bg);
-            border-right: 1px solid var(--card-border);
-            position: fixed;
-            top: 0;
-            bottom: 0;
-            left: 0;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            padding: 20px 15px;
-            z-index: 1000;
-        }
+    html {
+      scroll-behavior: smooth;
+    }
 
-        .sidebar-header {
-            text-align: center;
-            padding-bottom: 15px;
-            border-bottom: 1px solid var(--card-border);
-        }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding: 2rem 1rem;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
 
-        .sidebar-header h2 {
-            font-size: 1.2rem;
-            color: var(--text-main);
-            font-weight: 700;
-            letter-spacing: 1px;
-        }
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
 
-        .sidebar-menu {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            margin-top: auto;
-            margin-bottom: auto;
-            width: 100%;
-        }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.75rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border-color);
+    }
 
-        .sidebar-link {
-            display: block;
-            text-align: center;
-            background-color: var(--input-bg);
-            color: var(--text-main);
-            border: 1px solid var(--card-border);
-            padding: 10px 15px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.95rem;
-            transition: all 0.2s ease;
-        }
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
 
-        .sidebar-link:hover, .sidebar-link.active {
-            background-color: var(--accent-green);
-            color: #121212;
-            border-color: var(--accent-green);
-        }
+    .brand {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.95rem;
+      color: var(--accent-cyan);
+      font-weight: 500;
+      text-decoration: none;
+    }
 
-        /* FŐ TARTALOM TERÜLETE */
-        .container {
-            max-width: 100%;
-            margin: 0;
-            padding: 0 20px;
-            margin-left: var(--sidebar-width);
-            width: calc(100% - var(--sidebar-width));
-        }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.15rem;
+      flex-wrap: wrap;
+    }
 
-        @media (max-width: 768px) {
-            body {
-                flex-direction: column;
-            }
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
 
-            .sidebar {
-                position: relative;
-                width: 100%;
-                border-right: none;
-                border-bottom: 1px solid var(--card-border);
-                margin-bottom: 20px;
-            }
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--accent-cyan);
+      outline: none;
+    }
 
-            .container {
-                margin-left: 0;
-                width: 100%;
-                padding: 0 10px;
-            }
+    .theme-btn {
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
 
-            .profile-content {
-                flex-direction: column;
-            }
+    .theme-btn:focus-visible {
+      outline: 2px solid var(--accent-blue);
+    }
 
-            .left-column,
-            .right-column {
-                width: 100%;
-                max-width: 100%;
-            }
-        }
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 1.15rem;
+    }
 
-        .profile-content {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 20px;
-            align-items: flex-start;
-        }
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 100%;
+    }
 
-        .left-column {
-            width: 100%;
-            max-width: 400px;
-            flex-shrink: 0;
-        }
+    .col-12 {
+      grid-column: 1 / -1;
+    }
 
-        .right-column {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
+    .card-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-cyan);
+      margin-bottom: 1rem;
+      display: block;
+    }
 
-        .card {
-            background-color: var(--card-bg);
-            border: 1px solid var(--card-border);
-            border-radius: 10px;
-            padding: 16px;
-            width: 100%;
-        }
+    .useful-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
 
-        .card-title, .post-title {
-            font-size: 1.1rem;
-            font-weight: 700;
-            margin-bottom: 12px;
-            color: #ffffff;
-            border-bottom: 1px solid var(--card-border);
-            padding-bottom: 8px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
+    .timeline-item {
+      background-color: var(--bg-card-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 1rem 1.2rem;
+    }
 
-        .post-header {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 12px;
-        }
+    .timeline-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.4rem;
+    }
 
-        .small-avatar {
-            width: 80px;
-            height: 80px;
-            border-radius: 50%;
-            object-fit: cover;
-            background-color: #333;
-        }
+    .timeline-role {
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--text-main);
+    }
 
-        .post-author {
-            font-weight: 700;
-            color: #ffffff;
-            font-size: 1.1rem;
-        }
+    .post-badge {
+      display: inline-block;
+      background-color: var(--badge-bg);
+      color: var(--badge-text);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      border: 1px solid rgba(82, 148, 226, 0.22);
+    }
 
-        .post-time {
-            font-size: 0.85rem;
-            color: var(--accent-green);
-        }
+    .timeline-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.84rem;
+      margin-bottom: 0.45rem;
+    }
 
-        .intro-list {
-            list-style: none;
-            font-size: 0.95rem;
-            color: var(--text-main);
-        }
+    .timeline-date a {
+      color: var(--accent-cyan);
+      text-decoration: none;
+    }
 
-        .social-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-top: 10px;
-        }
+    .timeline-date a:hover {
+      text-decoration: underline;
+    }
 
-        .social-chip {
-            background-color: var(--input-bg);
-            border: 1px solid var(--card-border);
-            color: var(--text-main);
-            padding: 6px 12px;
-            border-radius: 20px;
-            text-decoration: none;
-            font-size: 14px;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            transition: border-color 0.2s, color 0.2s;
-        }
+    .timeline-company {
+      color: var(--text-muted);
+      font-size: 0.93rem;
+      line-height: 1.55;
+    }
 
-        .social-chip:hover {
-            border-color: var(--accent-green);
-            color: var(--accent-green);
-        }
-
-        .timeline-item {
-            border-left: 2px solid var(--accent-green);
-            padding-left: 12px;
-            margin-bottom: 15px;
-            position: relative;
-        }
-
-        .timeline-date {
-            font-size: 0.8rem;
-            color: var(--accent-green);
-            font-weight: bold;
-        }
-
-        .timeline-role {
-            font-weight: bold;
-            color: #ffffff;
-        }
-
-        .timeline-company {
-            color: var(--text-muted);
-            font-size: 0.88rem;
-        }
-
-        .post-badge {
-            display: inline-block;
-            background-color: #2e2e2e;
-            color: var(--accent-green);
-            padding: 2px 8px;
-            border-radius: 4px;
-            font-size: 0.8rem;
-            margin-bottom: 10px;
-            font-weight: 600;
-        }
-
-        footer {
-            text-align: center;
-            color: var(--text-muted);
-            font-size: 0.85rem;
-            margin-top: 30px;
-        }
-
-        footer a {
-            color: var(--text-muted);
-        }
-    </style>
+    footer {
+      margin-top: 2rem;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+  </style>
 </head>
 <body>
-
-    <!-- BAL OLDALI SÁV -->
-    <aside class="sidebar">
-        <div class="sidebar-header">
-            <h2 style="font-size: 12px;">TAMSSZLE</h2>
-        </div>
-
-        <nav class="sidebar-menu">
-            <a href="index.html" class="sidebar-link">⌂</a>
-            <a href="hasznos.html" class="sidebar-link active">★</a>
-            <a href="leirasok.html" class="sidebar-link">✎</a>
+  <div class="container">
+    <header>
+      <div class="header-left">
+        <a href="index.html" class="brand">~/tamsszle</a>
+        <nav class="nav-links" aria-label="Fő navigáció">
+          <a href="hasznos.html">Hasznos</a>
+          <a href="leirasok.html">Leírások</a>
         </nav>
+      </div>
+      <button class="theme-btn" id="themeToggle" type="button" aria-label="Téma váltása">
+        <span id="themeIcon">☀️</span>
+        <span id="themeText">Világos mód</span>
+      </button>
+    </header>
 
+    <main class="bento-grid">
+      <section id="projektek" class="card col-12">
         <div>
-        <footer>
-           
-        </footer>
-        </div>
-    </aside>
-
-    <!-- FŐ TARTALOM KONTÉNER -->
-    <div class="container">
-        <div class="profile-content">
-            
-            <!-- Bal oszlop: Névjegy, Elérhetőségek, Erősségek -->
-            <div class="left-column">
-                
-                <div class="card" style="margin-bottom: 20px;">
-                    <div class="card-title">
-                        <span>Névjegy</span>
-                    </div>
-                    <div class="post-header">
-                        <img src="profilkep.png" alt="Avatar" class="small-avatar">
-                        <div>
-                            <div class="post-author">Szlezák Tamás</div>
-                            <div class="post-time">Gépgazda</div>
-                            <div class="post-time" style="color: var(--text-muted);">Tech, Linux & Kertészet</div>
-                        </div>
-                    </div>
-                    <ul class="intro-list">
-                        <li>
-                            <p>Üdvözöllek az oldalamon! <b>Szlezák Tamás</b> vagyok. A mindennapokban <b>gépgazdaként</b> dolgozom, ahol a pontosság és a megbízhatóság a legfontosabb számomra. Szabadidőmben szívesen foglalkozom technológiával, számítógépek telepítésével és összeszerelésével. A <b>Linux</b> világával még <b>2004-ben</b> ismerkedtem meg; kezdetben Ubuntu-t használtam, majd több disztribúció kipróbálása után végül a <b>Debian</b> mellett köteleztem el magam. Autodidakta módon alap szintű <b>HTML weboldalkészítést</b> is tanultam. A technológia mellett a <b>kertészkedés</b> kapcsol ki igazán, különösen a különlegesebb növények nevelése. Szeretem a <b>jól szervezett, tiszta dolgokat</b> az élet minden területén.</p>
-                        </li>
-                    </ul>
-                </div>
-
-                <div class="card" style="margin-bottom: 20px;">
-                    <div class="card-title">
-                        <span>Elérhetőségek</span>
-                    </div>
-                    <div class="social-links">
-                        <a href="https://www.facebook.com/tamsszle" target="_blank" class="social-chip">Facebook</a>
-                        <a href="mailto:tamas.szlezak@gmail.com" class="social-chip">E-mail</a>
-                    </div>
-                </div>
-
-                <div class="card" style="margin-bottom: 20px;">
-                    <div class="card-title">
-                        <span>Szakmai erősségek</span>
-                    </div>
-                    <p style="font-size: 0.9rem; color: var(--text-muted);">
-                        Windows, Linux, MS Office, LibreOffice
-                    </p>
-                </div>
-
-                <div class="card" style="margin-bottom: 20px;">
-                    <p style="font-size: 0.9rem; color: var(--text-muted);">
-                        © 2026 Szlezák Tamás. Minden jog fenntartva.
-                    </p>
-                </div>
-
+          <span class="card-label">Hasznos</span>
+          <div class="useful-list">
+            <div class="timeline-item">
+              <div class="timeline-header">
+                <div class="timeline-role">DistroWatch</div>
+                <span class="post-badge">Linux &amp; BSD</span>
+              </div>
+              <div class="timeline-date">
+                <a href="https://distrowatch.com" target="_blank" rel="noopener noreferrer">distrowatch.com</a>
+              </div>
+              <div class="timeline-company">Egy nyílt forráskódú operációs rendszerekre – főként Linux-disztribúciókra és BSD-rendszerekre – szakosodott híroldal és adatbázis. Naprakészen követi a legújabb kiadásokat, részletes információkat és letöltési hivatkozásokat biztosít az egyes rendszerekhez, valamint egy népszerűségi ranglistát is vezet az oldallátogatások alapján.</div>
             </div>
 
-            <!-- Jobb oszlop: Tapasztalatok, Portfólió -->
-            <div class="right-column">
-
-                <div class="card">
-                    <div class="post-title">
-                        <span>Hasznos</span>
-                    </div>
-                    
-                        <div class="post-badge">Linux & BSD</div>
-                        <div class="timeline-item">
-                            <div class="timeline-date"><a href="https://distrowatch.com" target="_blank" rel="noopener noreferrer"><div class="timeline-date">distrowatch.com</div></a></div>
-                            <div class="timeline-role">DistroWatch</div>
-                            <div class="timeline-company">Egy nyílt forráskódú operációs rendszerekre – főként Linux-disztribúciókra és BSD-rendszerekre – szakosodott híroldal és adatbázis. Naprakészen követi a legújabb kiadásokat, részletes információkat és letöltési hivatkozásokat biztosít az egyes rendszerekhez, valamint egy népszerűségi ranglistát is vezet az oldallátogatások alapján.</div>
-                        </div>
-                        <div class="post-badge">Linux</div>
-                        <div class="timeline-item">
-                            <div class="timeline-date"><a href="https://distrosea.com" target="_blank" rel="noopener noreferrer"><div class="timeline-date">distrosea.com</div></a></div>
-                            <div class="timeline-role">DistroSea</div>
-                            <div class="timeline-company">Egy webes felület, amely lehetővé teszi tucatnyi különféle Linux-disztribúció és asztali környezet kipróbálását közvetlenül a böngészőből, telepítés vagy letöltés nélkül. Ideális választás, ha gyorsan tesztelni szeretnél egy rendszert a virtuális gép beállítása előtt.</div>
-                        </div>
-                        <div class="post-badge">Linux</div>
-                        <div class="timeline-item">
-                            <div class="timeline-date"><a href="https://www.debian.org" target="_blank" rel="noopener noreferrer"><div class="timeline-date">debian.org</div></a></div>
-                            <div class="timeline-role">Debian</div>
-                            <div class="timeline-company">Az egyik legrégebbi, legstabilabb és legnépszerűbb nyílt forráskódú Linux-disztribúció. Szigorú szabad szoftveres elveiről, kimagasló megbízhatóságáról és hatalmas szoftverraktáráról ismert, emellett rengeteg más rendszer – például az Ubuntu – alapjául is szolgál.</div>
-                        </div>
-                        <div class="post-badge">Linux</div>
-                        <div class="timeline-item">
-                            <div class="timeline-date"><a href="https://ubuntu.hu" target="_blank" rel="noopener noreferrer"><div class="timeline-date">ubuntu.hu</div></a></div>
-                            <div class="timeline-role">Ubuntu.hu</div>
-                            <div class="timeline-company">Az egyik legelterjedtebb és legfelhasználóbarátabb Linux-disztribúció, amely a Debian alapjaira épül. Kiváló támogatottsága, nagy közössége és egyszerű kezelhetősége miatt kezdőknek és haladóknak egyaránt népszerű választás mindennapi használatra és szerverekre is.</div>
-                        </div>
-                        <div class="post-badge">Linux</div>
-                        <div class="timeline-item">
-                            <div class="timeline-date"><a href="https://linuxmint.hu" target="_blank" rel="noopener noreferrer"><div class="timeline-date">linuxmint.hu</div></a></div>
-                            <div class="timeline-role">Linux Mint Magyar Közösség</div>
-                            <div class="timeline-company">Egy kifejezetten kezdőbarát, elegáns és stabil Linux-disztribúció, amely az Ubuntu és a Debian alapjaira épül. Tradicionális, a Windows-hoz hasonló asztali felületet kínál, így ideális választás azoknak, akik áttérnének Linuxra.</div>
-                        </div>
-                        <div class="post-badge">Eszközök</div>
-                        <div class="timeline-item">
-                            <div class="timeline-date"><a href="https://www.speedtest.net" target="_blank" rel="noopener noreferrer"><div class="timeline-date">speedtest.net</div></a></div>
-                            <div class="timeline-role">Speedtest</div>
-                            <div class="timeline-company">A Ookla által üzemeltetett, legnépszerűbb online sebességmérő szolgáltatás. Segítségével gyorsan és pontosan lemérhető az internetkapcsolat letöltési és feltöltési sebessége, valamint a válaszidő (ping) és a hálózati ingadozás (jitter).</div>
-                        </div>
-                        <div class="post-badge">Eszközök</div>
-                        <div class="timeline-item">
-                            <div class="timeline-date"><a href="https://downdetector.hu" target="_blank" rel="noopener noreferrer"><div class="timeline-date">downdetector.hu</div></a></div>
-                            <div class="timeline-role">Downdetector</div>
-                            <div class="timeline-company">Egy olyan online platform, amely valós időben követi és jelzi a különféle weboldalak, mobilapplikációk, banki rendszerek és internetes szolgáltatások kimaradásait, műszaki hibáit. A felhasználók visszajelzései és automatikus adatgyűjtés alapján mutatja meg, ha egy szolgáltatásnál kimaradás tapasztalható.</div>
-                        </div>
-                        <div class="post-badge">Jelszókezelő</div>
-                        <div class="timeline-item">
-                            <div class="timeline-date"><a href="https://bitwarden.com" target="_blank" rel="noopener noreferrer"><div class="timeline-date">bitwarden.com</div></a></div>
-                            <div class="timeline-role">Bitwarden</div>
-                            <div class="timeline-company">Egy nyílt forráskódú, biztonságos jelszókezelő szolgáltatás. Lehetővé teszi a jelszavak, bankkártya-adatok és személyes megjegyzések titkosított tárolását és automatikus kitöltését az összes eszközödön és böngésződben.</div>
-                        </div>
-                        <div class="post-badge">Tárhely</div>
-                        <div class="timeline-item">
-                            <div class="timeline-date"><a href="https://pcloud.com" target="_blank" rel="noopener noreferrer"><div class="timeline-date">pcloud.com</div></a></div>
-                            <div class="timeline-role">pCloud</div>
-                            <div class="timeline-company">Egy svájci alapú, magas fokú adatvédelmet és biztonságot nyújtó felhőtárhely-szolgáltatás. Kiemelkedik az egyszeri díjas, élethosszig tartó (Lifetime) csomagjaival, a beépített médiaszolgáltatásaival, valamint az opcionális, kliensoldali titkosítást biztosító pCloud Encryption funkciójával.</div>
-                        </div>
-                        <div class="post-badge">Office</div>
-                        <div class="timeline-item">
-                            <div class="timeline-date"><a href="https://hu.libreoffice.org" target="_blank" rel="noopener noreferrer"><div class="timeline-date">hu.libreoffice.org</div></a></div>
-                            <div class="timeline-role">LibreOffice</div>
-                            <div class="timeline-company">Egy ingyenes és nyílt forráskódú irodai szoftvercsomag, amely kiváló alternatívája a Microsoft Office-nak. Tartalmaz szövegszerkesztőt (Writer), táblázatkezelőt (Calc), prezentációkészítőt (Impress), valamint rajzoló és adatbázis-kezelő programokat is.</div>
-                        </div>
-                        <div class="post-badge">Képszerkesztő</div>
-                        <div class="timeline-item">
-                            <div class="timeline-date"><a href="https://www.gimp.org" target="_blank" rel="noopener noreferrer"><div class="timeline-date">gimp.org</div></a></div>
-                            <div class="timeline-role">Gimp</div>
-                            <div class="timeline-company">Egy ingyenes és nyílt forráskódú képszerkesztő és grafikuskészítő program, amely a Adobe Photoshop legnépszerűbb alternatívája. Széleskörű eszközparkot kínál fotóretusáláshoz, képátméretezéshez, rétegkezeléshez és digitális rajzoláshoz.</div>
-                        </div>
-                        <div class="post-badge">Fájlkezelő</div>
-                        <div class="timeline-item">
-                            <div class="timeline-date"><a href="https://doublecmd.sourceforge.io" target="_blank" rel="noopener noreferrer"><div class="timeline-date">doublecmd.sourceforge.io</div></a></div>
-                            <div class="timeline-role">Double Commander</div>
-                            <div class="timeline-company">A Double Commander egy ingyenes, nyílt forráskódú, kétpaneles fájlkezelő, amely a jól ismert Total Commander mintájára készült.</div>
-                        </div>
-                </div>
-
+            <div class="timeline-item">
+              <div class="timeline-header">
+                <div class="timeline-role">DistroSea</div>
+                <span class="post-badge">Linux</span>
+              </div>
+              <div class="timeline-date">
+                <a href="https://distrosea.com" target="_blank" rel="noopener noreferrer">distrosea.com</a>
+              </div>
+              <div class="timeline-company">Egy webes felület, amely lehetővé teszi tucatnyi különféle Linux-disztribúció és asztali környezet kipróbálását közvetlenül a böngészőből, telepítés vagy letöltés nélkül. Ideális választás, ha gyorsan tesztelni szeretnél egy rendszert a virtuális gép beállítása előtt.</div>
             </div>
 
-        </div>
-    </div>
+            <div class="timeline-item">
+              <div class="timeline-header">
+                <div class="timeline-role">Debian</div>
+                <span class="post-badge">Linux</span>
+              </div>
+              <div class="timeline-date">
+                <a href="https://www.debian.org" target="_blank" rel="noopener noreferrer">debian.org</a>
+              </div>
+              <div class="timeline-company">Az egyik legrégebbi, legstabilabb és legnépszerűbb nyílt forráskódú Linux-disztribúció. Szigorú szabad szoftveres elveiről, kimagasló megbízhatóságáról és hatalmas szoftverraktáráról ismert, emellett rengeteg más rendszer – például az Ubuntu – alapjául is szolgál.</div>
+            </div>
 
+            <div class="timeline-item">
+              <div class="timeline-header">
+                <div class="timeline-role">Ubuntu.hu</div>
+                <span class="post-badge">Linux</span>
+              </div>
+              <div class="timeline-date">
+                <a href="https://ubuntu.hu" target="_blank" rel="noopener noreferrer">ubuntu.hu</a>
+              </div>
+              <div class="timeline-company">Az egyik legelterjedtebb és legfelhasználóbarátabb Linux-disztribúció, amely a Debian alapjaira épül. Kiváló támogatottsága, nagy közössége és egyszerű kezelhetősége miatt kezdőknek és haladóknak egyaránt népszerű választás mindennapi használatra és szerverekre is.</div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-header">
+                <div class="timeline-role">Linux Mint Magyar Közösség</div>
+                <span class="post-badge">Linux</span>
+              </div>
+              <div class="timeline-date">
+                <a href="https://linuxmint.hu" target="_blank" rel="noopener noreferrer">linuxmint.hu</a>
+              </div>
+              <div class="timeline-company">Egy kifejezetten kezdőbarát, elegáns és stabil Linux-disztribúció, amely az Ubuntu és a Debian alapjaira épül. Tradicionális, a Windows-hoz hasonló asztali felületet kínál, így ideális választás azoknak, akik áttérnének Linuxra.</div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-header">
+                <div class="timeline-role">Speedtest</div>
+                <span class="post-badge">Eszközök</span>
+              </div>
+              <div class="timeline-date">
+                <a href="https://www.speedtest.net" target="_blank" rel="noopener noreferrer">speedtest.net</a>
+              </div>
+              <div class="timeline-company">A Ookla által üzemeltetett, legnépszerűbb online sebességmérő szolgáltatás. Segítségével gyorsan és pontosan lemérhető az internetkapcsolat letöltési és feltöltési sebessége, valamint a válaszidő (ping) és a hálózati ingadozás (jitter).</div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-header">
+                <div class="timeline-role">Downdetector</div>
+                <span class="post-badge">Eszközök</span>
+              </div>
+              <div class="timeline-date">
+                <a href="https://downdetector.hu" target="_blank" rel="noopener noreferrer">downdetector.hu</a>
+              </div>
+              <div class="timeline-company">Egy olyan online platform, amely valós időben követi és jelzi a különféle weboldalak, mobilapplikációk, banki rendszerek és internetes szolgáltatások kimaradásait, műszaki hibáit. A felhasználók visszajelzései és automatikus adatgyűjtés alapján mutatja meg, ha egy szolgáltatásnál kimaradás tapasztalható.</div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-header">
+                <div class="timeline-role">Bitwarden</div>
+                <span class="post-badge">Jelszókezelő</span>
+              </div>
+              <div class="timeline-date">
+                <a href="https://bitwarden.com" target="_blank" rel="noopener noreferrer">bitwarden.com</a>
+              </div>
+              <div class="timeline-company">Egy nyílt forráskódú, biztonságos jelszókezelő szolgáltatás. Lehetővé teszi a jelszavak, bankkártya-adatok és személyes megjegyzések titkosított tárolását és automatikus kitöltését az összes eszközödön és böngésződben.</div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-header">
+                <div class="timeline-role">pCloud</div>
+                <span class="post-badge">Tárhely</span>
+              </div>
+              <div class="timeline-date">
+                <a href="https://pcloud.com" target="_blank" rel="noopener noreferrer">pcloud.com</a>
+              </div>
+              <div class="timeline-company">Egy svájci alapú, magas fokú adatvédelmet és biztonságot nyújtó felhőtárhely-szolgáltatás. Kiemelkedik az egyszeri díjas, élethosszig tartó (Lifetime) csomagjaival, a beépített médiaszolgáltatásaival, valamint az opcionális, kliensoldali titkosítást biztosító pCloud Encryption funkciójával.</div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-header">
+                <div class="timeline-role">LibreOffice</div>
+                <span class="post-badge">Office</span>
+              </div>
+              <div class="timeline-date">
+                <a href="https://hu.libreoffice.org" target="_blank" rel="noopener noreferrer">hu.libreoffice.org</a>
+              </div>
+              <div class="timeline-company">Egy ingyenes és nyílt forráskódú irodai szoftvercsomag, amely kiváló alternatívája a Microsoft Office-nak. Tartalmaz szövegszerkesztőt (Writer), táblázatkezelőt (Calc), prezentációkészítőt (Impress), valamint rajzoló és adatbázis-kezelő programokat is.</div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-header">
+                <div class="timeline-role">Gimp</div>
+                <span class="post-badge">Képszerkesztő</span>
+              </div>
+              <div class="timeline-date">
+                <a href="https://www.gimp.org" target="_blank" rel="noopener noreferrer">gimp.org</a>
+              </div>
+              <div class="timeline-company">Egy ingyenes és nyílt forráskódú képszerkesztő és grafikuskészítő program, amely a Adobe Photoshop legnépszerűbb alternatívája. Széleskörű eszközparkot kínál fotóretusáláshoz, képátméretezéshez, rétegkezeléshez és digitális rajzoláshoz.</div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-header">
+                <div class="timeline-role">Double Commander</div>
+                <span class="post-badge">Fájlkezelő</span>
+              </div>
+              <div class="timeline-date">
+                <a href="https://doublecmd.sourceforge.io" target="_blank" rel="noopener noreferrer">doublecmd.sourceforge.io</a>
+              </div>
+              <div class="timeline-company">A Double Commander egy ingyenes, nyílt forráskódú, kétpaneles fájlkezelő, amely a jól ismert Total Commander mintájára készült.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>© 2026 Szlezák Tamás. Minden jog fenntartva.</p>
+    </footer>
+  </div>
+
+  <script>
+    const btn = document.getElementById('themeToggle');
+    const icon = document.getElementById('themeIcon');
+    const text = document.getElementById('themeText');
+    const root = document.documentElement;
+
+    const savedTheme = localStorage.getItem('theme') || 'dark';
+    applyTheme(savedTheme);
+
+    btn.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      localStorage.setItem('theme', next);
+    });
+
+    function applyTheme(theme) {
+      root.setAttribute('data-theme', theme);
+      if (theme === 'dark') {
+        icon.textContent = '☀️';
+        text.textContent = 'Világos mód';
+      } else {
+        icon.textContent = '🌙';
+        text.textContent = 'Sötét mód';
+      }
+    }
+  </script>
 </body>
 </html>

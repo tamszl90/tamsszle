@@ -1,439 +1,471 @@
 <!DOCTYPE html>
-<html lang="hu">
+<html lang="hu" data-theme="dark">
 <head>
-    <link rel="icon" type="image/png" href="profilkep.png">
-    <meta property="og:title" content="Szlezák Tamás - Személyes weboldal">
-    <meta property="meta" content="Gépgazda, Tech, Linux & Kertészet kedvelő">
-    <meta property="og:image" content="profilkep.png">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TAMSSZLE</title>
-    <style>
-:root {
-    --bg-color: #323846;
-    --card-bg: #3b4252;
-    --card-border: #4c566a;
-    --input-bg: #2e3440;
-    --text-main: #eceff4;
-    --text-muted: #b8c0d0;
-    --accent-green: #3498db;
-    --accent-green-hover: #a855f7;
-    --sidebar-width: 100px;
-}
+  <link rel="icon" type="image/png" href="profilkep.png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>~/tamsszle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-body: #121417;
+      --bg-card: #1e222a;
+      --bg-card-subtle: #252a34;
+      --border-color: #2f343f;
+      --text-main: #e6e9ef;
+      --text-muted: #9aa2b1;
+      --accent-blue: #5294e2;
+      --accent-cyan: #38bdf8;
+      --badge-bg: rgba(82, 148, 226, 0.14);
+      --badge-text: #7ab3f5;
+    }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        }
+    [data-theme="light"] {
+      --bg-body: #f4f6f9;
+      --bg-card: #ffffff;
+      --bg-card-subtle: #eef1f6;
+      --border-color: #dce1ea;
+      --text-main: #1e222a;
+      --text-muted: #5c6473;
+      --accent-blue: #2b74d1;
+      --accent-cyan: #0284c7;
+      --badge-bg: rgba(43, 116, 209, 0.1);
+      --badge-text: #2b74d1;
+    }
 
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            line-height: 1.6;
-            padding-bottom: 40px;
-            padding-top: 20px;
-            display: flex;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        /* BAL OLDALI SÁV (SIDEBAR) */
-        .sidebar {
-            width: var(--sidebar-width);
-            background-color: var(--card-bg);
-            border-right: 1px solid var(--card-border);
-            position: fixed;
-            top: 0;
-            bottom: 0;
-            left: 0;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            padding: 20px 15px;
-            z-index: 1000;
-        }
+    html {
+      scroll-behavior: smooth;
+    }
 
-        .sidebar-header {
-            text-align: center;
-            padding-bottom: 15px;
-            border-bottom: 1px solid var(--card-border);
-        }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding: 2rem 1rem;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
 
-        .sidebar-header h2 {
-            font-size: 1.2rem;
-            color: var(--text-main);
-            font-weight: 700;
-            letter-spacing: 1px;
-        }
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
 
-        .sidebar-menu {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            margin-top: auto;
-            margin-bottom: auto;
-            width: 100%;
-        }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.75rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border-color);
+    }
 
-        .sidebar-link {
-            display: block;
-            text-align: center;
-            background-color: var(--input-bg);
-            color: var(--text-main);
-            border: 1px solid var(--card-border);
-            padding: 10px 15px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.95rem;
-            transition: all 0.2s ease;
-        }
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
 
-        .sidebar-link:hover, .sidebar-link.active {
-            background-color: var(--accent-green);
-            color: #121212;
-            border-color: var(--accent-green);
-        }
+    .brand {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.95rem;
+      color: var(--accent-cyan);
+      font-weight: 500;
+      text-decoration: none;
+    }
 
-        /* FŐ TARTALOM TERÜLETE */
-        .container {
-            max-width: 100%;
-            margin: 0;
-            padding: 0 20px;
-            margin-left: var(--sidebar-width);
-            width: calc(100% - var(--sidebar-width));
-        }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.15rem;
+      flex-wrap: wrap;
+    }
 
-        @media (max-width: 768px) {
-            body {
-                flex-direction: column;
-            }
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
 
-            .sidebar {
-                position: relative;
-                width: 100%;
-                border-right: none;
-                border-bottom: 1px solid var(--card-border);
-                margin-bottom: 20px;
-            }
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--accent-cyan);
+      outline: none;
+    }
 
-            .container {
-                margin-left: 0;
-                width: 100%;
-                padding: 0 10px;
-            }
+    .theme-btn {
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
 
-            .profile-content {
-                flex-direction: column;
-            }
+    .theme-btn:focus-visible {
+      outline: 2px solid var(--accent-blue);
+    }
 
-            .left-column,
-            .right-column {
-                width: 100%;
-                max-width: 100%;
-            }
-        }
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 1.15rem;
+    }
 
-        .profile-content {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 20px;
-            align-items: flex-start;
-        }
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
 
-        .left-column {
-            width: 100%;
-            max-width: 400px;
-            flex-shrink: 0;
-        }
+    .col-12 { grid-column: span 12; }
+    .col-8 { grid-column: span 8; }
+    .col-7 { grid-column: span 7; }
+    .col-6 { grid-column: span 6; }
+    .col-5 { grid-column: span 5; }
+    .col-4 { grid-column: span 4; }
 
-        .right-column {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
+    @media (max-width: 768px) {
+      .col-8, .col-7, .col-6, .col-5, .col-4 {
+        grid-column: span 12;
+      }
+    }
 
-        .card {
-            background-color: var(--card-bg);
-            border: 1px solid var(--card-border);
-            border-radius: 10px;
-            padding: 16px;
-            width: 100%;
-        }
+    .hero-top {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
 
-        .card-title, .post-title {
-            font-size: 1.1rem;
-            font-weight: 700;
-            margin-bottom: 12px;
-            color: #ffffff;
-            border-bottom: 1px solid var(--card-border);
-            padding-bottom: 8px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
+    .avatar {
+      width: 68px;
+      height: 68px;
+      border-radius: 14px;
+      background-color: var(--bg-card-subtle);
+      border: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      flex-shrink: 0;
+    }
 
-        .post-header {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 12px;
-        }
+    h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
 
-        .small-avatar {
-            width: 80px;
-            height: 80px;
-            border-radius: 50%;
-            object-fit: cover;
-            background-color: #333;
-        }
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      margin-top: 0.25rem;
+    }
 
-        .post-author {
-            font-weight: 700;
-            color: #ffffff;
-            font-size: 1.1rem;
-        }
+    .card-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-cyan);
+      margin-bottom: 0.65rem;
+      display: block;
+    }
 
-        .post-time {
-            font-size: 0.85rem;
-            color: var(--accent-green);
-        }
+    h2 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 0.65rem;
+    }
 
-        .intro-list {
-            list-style: none;
-            font-size: 0.95rem;
-            color: var(--text-main);
-        }
+    p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
 
-        .social-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-top: 10px;
-        }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
 
-        .social-chip {
-            background-color: var(--input-bg);
-            border: 1px solid var(--card-border);
-            color: var(--text-main);
-            padding: 6px 12px;
-            border-radius: 20px;
-            text-decoration: none;
-            font-size: 14px;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            transition: border-color 0.2s, color 0.2s;
-        }
+    .tag {
+      background-color: var(--badge-bg);
+      color: var(--badge-text);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      padding: 0.28rem 0.65rem;
+      border-radius: 6px;
+      border: 1px solid rgba(82, 148, 226, 0.22);
+    }
 
-        .social-chip:hover {
-            border-color: var(--accent-green);
-            color: var(--accent-green);
-        }
+    .project-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-top: 0.5rem;
+    }
 
-        .timeline-item {
-            border-left: 2px solid var(--accent-green);
-            padding-left: 12px;
-            margin-bottom: 15px;
-            position: relative;
-        }
+    .project-item {
+      background-color: var(--bg-card-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 0.95rem 1.1rem;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
 
-        .timeline-date {
-            font-size: 0.8rem;
-            color: var(--accent-green);
-            font-weight: bold;
-        }
+    .project-item:focus-visible {
+      outline: 2px solid var(--accent-blue);
+    }
 
-        .timeline-role {
-            font-weight: bold;
-            color: #ffffff;
-        }
+    .project-title {
+      font-weight: 600;
+      font-size: 0.96rem;
+      color: var(--text-main);
+      display: block;
+    }
 
-        .timeline-company {
-            color: var(--text-muted);
-            font-size: 0.88rem;
-        }
+    .project-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 0.15rem;
+    }
 
-        .post-badge {
-            display: inline-block;
-            background-color: #2e2e2e;
-            color: var(--accent-green);
-            padding: 2px 8px;
-            border-radius: 4px;
-            font-size: 0.8rem;
-            margin-bottom: 10px;
-            font-weight: 600;
-        }
+    .project-arrow {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--accent-cyan);
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
 
-        footer {
-            text-align: center;
-            color: var(--text-muted);
-            font-size: 0.85rem;
-            margin-top: 30px;
-        }
+    .info-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
 
-        footer a {
-            color: var(--text-muted);
-        }
-    </style>
+    .info-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+      font-size: 0.92rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .info-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .info-key {
+      color: var(--text-muted);
+    }
+
+    .info-val {
+      font-weight: 500;
+      text-align: right;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: 0.85rem;
+    }
+
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.55rem 0.95rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      text-decoration: none;
+      background-color: var(--bg-card-subtle);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+    }
+
+    .btn-primary {
+      background-color: var(--accent-blue);
+      color: #ffffff;
+      border-color: var(--accent-blue);
+    }
+
+    footer {
+      margin-top: 2rem;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+  </style>
 </head>
 <body>
-
-    <!-- BAL OLDALI SÁV -->
-    <aside class="sidebar">
-        <div class="sidebar-header">
-            <h2 style="font-size: 12px;">TAMSSZLE</h2>
-        </div>
-
-        <nav class="sidebar-menu">
-            <a href="index.html" class="sidebar-link active">⌂</a>
-            <a href="hasznos.html" class="sidebar-link">★</a>
-            <a href="leirasok.html" class="sidebar-link">✎</a>
+  <div class="container">
+    <header>
+      <div class="header-left">
+        <a href="index.html" class="brand">~/tamsszle</a>
+        <nav class="nav-links" aria-label="Fő navigáció">
+          <a href="hasznos.html">Hasznos</a>
+          <a href="leirasok.html">Leírások</a>
         </nav>
+      </div>
+      <button class="theme-btn" id="themeToggle" type="button" aria-label="Téma váltása">
+        <span id="themeIcon">☀️</span>
+        <span id="themeText">Világos mód</span>
+      </button>
+    </header>
 
+    <main class="bento-grid">
+      <section id="rolam" class="card col-8">
         <div>
-        <footer>
-            
-        </footer>
-        </div>
-    </aside>
-
-    <!-- FŐ TARTALOM KONTÉNER -->
-    <div class="container">
-        <div class="profile-content">
-            
-            <!-- Bal oszlop: Névjegy, Elérhetőségek, Erősségek -->
-            <div class="left-column">
-                
-                <div class="card" style="margin-bottom: 20px;">
-                    <div class="card-title">
-                        <span>Névjegy</span>
-                    </div>
-                    <div class="post-header">
-                        <img src="profilkep.png" alt="Avatar" class="small-avatar">
-                        <div>
-                            <div class="post-author">Szlezák Tamás</div>
-                            <div class="post-time">Gépgazda</div>
-                            <div class="post-time" style="color: var(--text-muted);">Tech, Linux & Kertészet</div>
-                        </div>
-                    </div>
-                    <ul class="intro-list">
-                        <li>
-                            <p>Üdvözöllek az oldalamon! <b>Szlezák Tamás</b> vagyok. A mindennapokban <b>gépgazdaként</b> dolgozom, ahol a pontosság és a megbízhatóság a legfontosabb számomra. Szabadidőmben szívesen foglalkozom technológiával, számítógépek telepítésével és összeszerelésével. A <b>Linux</b> világával még <b>2004-ben</b> ismerkedtem meg; kezdetben Ubuntu-t használtam, majd több disztribúció kipróbálása után végül a <b>Debian</b> mellett köteleztem el magam. Autodidakta módon alap szintű <b>HTML weboldalkészítést</b> is tanultam. A technológia mellett a <b>kertészkedés</b> kapcsol ki igazán, különösen a különlegesebb növények nevelése. Szeretem a <b>jól szervezett, tiszta dolgokat</b> az élet minden területén.</p>
-                        </li>
-                    </ul>
-                </div>
-
-                <div class="card" style="margin-bottom: 20px;">
-                    <div class="card-title">
-                        <span>Elérhetőségek</span>
-                    </div>
-                    <div class="social-links">
-                        <a href="https://www.facebook.com/tamsszle" target="_blank" class="social-chip">Facebook</a>
-                        <a href="mailto:tamas.szlezak@gmail.com" class="social-chip">E-mail</a>
-                    </div>
-                </div>
-
-                <div class="card" style="margin-bottom: 20px;">
-                    <div class="card-title">
-                        <span>Szakmai erősségek</span>
-                    </div>
-                    <p style="font-size: 0.9rem; color: var(--text-muted);">
-                        Windows, Linux, MS Office, LibreOffice
-                    </p>
-                </div>
-                
-                <div class="card" style="margin-bottom: 20px;">
-                    <p style="font-size: 0.9rem; color: var(--text-muted);">
-                        © 2026 Szlezák Tamás. Minden jog fenntartva.
-                    </p>
-                </div>
-
+          <div class="hero-top">
+            <div class="avatar"><img src="profilkep.png"></div>
+            <div>
+              <h1>Szlezák Tamás</h1>
+              <p class="subtitle">Gépgazda · Linux rendszerek és webfejlesztés iránt érdeklődő alkotó</p>
             </div>
-
-            <!-- Jobb oszlop: Tapasztalatok, Portfólió -->
-            <div class="right-column">
-
-                <div class="card">
-                    <div class="post-title">
-                        <span>Szakmai tapasztalat</span>
-                    </div>
-                    
-                    <div class="post-badge">Szakmai tapasztalat</div>
-                    
-                    <div class="timeline-item">
-                        <div class="timeline-date">2023.10. - jelenleg is</div>
-                        <div class="timeline-role">Gépgazda</div>
-                        <div class="timeline-company">Richter Gedeon Nyrt.</div>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="timeline-date">2018.11. - 2023.10.</div>
-                        <div class="timeline-role">Csoportvezető</div>
-                        <div class="timeline-company">Richter Gedeon Nyrt.</div>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="timeline-date">2017.11. - 2018.11.</div>
-                        <div class="timeline-role">Operátor</div>
-                        <div class="timeline-company">Richter Gedeon Nyrt.</div>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="timeline-date">2016.08. - 2017.11.</div>
-                        <div class="timeline-role">Operátor</div>
-                        <div class="timeline-company">Humán Centrum Kft.</div>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="timeline-date">2015.08. - 2016.08.</div>
-                        <div class="timeline-role">Operátor</div>
-                        <div class="timeline-company">AM PET Kft.</div>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="timeline-date">2014.08. - 2015.08.</div>
-                        <div class="timeline-role">Érme értékkezelő</div>
-                        <div class="timeline-company">G4S Készpénzlogisztikai Kft.</div>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="timeline-date">2010.01. - 2014.08.</div>
-                        <div class="timeline-role">Operátor</div>
-                        <div class="timeline-company">ACHILLEUS WORK Kft.</div>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="timeline-date">2009.11. - 2010.01.</div>
-                        <div class="timeline-role">Érme értéktáros</div>
-                        <div class="timeline-company">G4S Készpénzlogisztikai Kft.</div>
-                    </div>
-
-                    <div class="post-badge" style="margin-top: 15px;">Nyelvismeret</div>
-                    <div class="timeline-item">
-                        <div class="timeline-role">Angol</div>
-                    </div>
-
-                    <div class="post-badge" style="margin-top: 15px;">Képzettség</div>
-                    <div class="timeline-item">
-                        <div class="timeline-date">2009.09.</div>
-                        <div class="timeline-role">Érettségi</div>
-                        <div class="timeline-company">Újpesti Két Tanítási Nyelvű Műszaki Szakközépiskola, Szakiskola és Gimnázium</div>
-                    </div>
-                </div>
-
-                <div class="card">
-                    <div class="post-title">
-                        <span>Portfólió weboldalak</span>
-                    </div>
-                    <div class="timeline-item" style="margin-top: 10px;">
-                        <div class="timeline-date"><a href="https://tamszl90.github.io/Homepage" target="_blank" rel="noopener noreferrer" style="color: var(--accent-green);">Homepage</a></div>
-                        <div class="timeline-role">Család nyitólapja böngészőben</div>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="timeline-date"><a href="https://uteszjfe-jogvedelem.github.io/UTESZJFE-JOGVEDELEM" target="_blank" rel="noopener noreferrer" style="color: var(--accent-green);">UTESZJFE-JOGVEDELEM</a></div>
-                        <div class="timeline-role">ÚESZJFE - Országos Jogvédő Kabinet</div>
-                    </div>
-                </div>
-
-            </div>
-
+          </div>
+<p>Üdvözöllek az oldalamon! A mindennapokban <b>gépgazdaként</b> dolgozom, ahol a pontosság és a megbízhatóság a legfontosabb számomra. Szabadidőmben szívesen foglalkozom technológiával, számítógépek telepítésével és összeszerelésével. A <b>Linux</b> világával még <b>2004-ben</b> ismerkedtem meg; kezdetben Ubuntu-t használtam, majd több disztribúció kipróbálása után végül a <b>Debian</b> mellett köteleztem el magam. Autodidakta módon alap szintű <b>HTML weboldalkészítést</b> is tanultam. A technológia mellett a <b>kertészkedés</b> kapcsol ki igazán, különösen a különlegesebb növények nevelése. Szeretem a <b>jól szervezett, tiszta dolgokat</b> az élet minden területén.</p>
         </div>
-    </div>
+        <div class="tags">
+          <span class="tag">Windows</span>
+          <span class="tag">Linux</span>
+          <span class="tag">MS Office</span>
+          <span class="tag">LibreOffice</span>
+        </div>
+      </section>
 
+      <section id="adatlap" class="card col-4">
+        <div>
+          <span class="card-label">Adatlap</span>
+          <h2>Gyors áttekintés</h2>
+          <ul class="info-list">
+            <li>
+              <span class="info-key">Munkahely</span>
+              <span class="info-val">Richter Gedeon Nyrt.</span>
+            </li>
+            <li>
+              <span class="info-key">Munkakör</span>
+              <span class="info-val">Gépgazda</span>
+            </li>
+            <li>
+              <span class="info-key">Képzettség</span>
+              <span class="info-val">Érettségi</span>
+            </li>
+            <li>
+              <span class="info-key">Nyelvek</span>
+              <span class="info-val">Angol</span>
+            </li>
+            <li>
+              <span class="info-key">Rendszer</span>
+              <span class="info-val">Debian 13</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="projektek" class="card col-7">
+        <div>
+          <span class="card-label">Munkáim</span>
+          <h2>GitHub Pages projektek</h2>
+          <div class="project-list">
+            <a class="project-item" href="https://tamszl90.github.io/Homepage/" target="_blank" rel="noopener">
+              <div>
+                <span class="project-title">Egyéni böngésző kezdőlap (Homepage)</span>
+              </div>
+              <span class="project-arrow">↗</span>
+            </a>
+            <a class="project-item" href="https://uteszjfe-jogvedelem.github.io/UTESZJFE-JOGVEDELEM/" target="_blank" rel="noopener">
+              <div>
+                <span class="project-title">ÚESZJFE – Országos Jogvédő Kabinet</span>
+              </div>
+              <span class="project-arrow">↗</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section id="fokusz" class="card col-5">
+        <div>
+          <span class="card-label">Elérhetőségek</span>
+          <div class="contact-links">
+            <a class="btn-link btn-primary" href="https://www.facebook.com/tamsszle" target="_blank" class="social-chip">Facebook</a>
+            <a class="btn-link btn-primary" href="mailto:tamas.szlezak@gmail.com" class="social-chip">E-mail</a>
+            <a class="btn-link btn-primary" href="https://github.com/tamszl90" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>© 2026 Szlezák Tamás. Minden jog fenntartva.</p>
+    </footer>
+  </div>
+
+  <script>
+    const btn = document.getElementById('themeToggle');
+    const icon = document.getElementById('themeIcon');
+    const text = document.getElementById('themeText');
+    const root = document.documentElement;
+
+    const savedTheme = localStorage.getItem('theme') || 'dark';
+    applyTheme(savedTheme);
+
+    btn.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      localStorage.setItem('theme', next);
+    });
+
+    function applyTheme(theme) {
+      root.setAttribute('data-theme', theme);
+      if (theme === 'dark') {
+        icon.textContent = '☀️';
+        text.textContent = 'Világos mód';
+      } else {
+        icon.textContent = '🌙';
+        text.textContent = 'Sötét mód';
+      }
+    }
+  </script>
 </body>
 </html>
